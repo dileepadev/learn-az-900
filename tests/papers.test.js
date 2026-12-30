@@ -56,3 +56,21 @@ test("each paper follows the weights in the exam guide", () => {
     }
   }
 });
+
+test("the correct answer is spread over the four positions", () => {
+  for (const paper of PAPERS) {
+    const four = paper.questions.filter((question) => !isTrueFalse(question));
+    for (const position of [0, 1, 2, 3]) {
+      const share = four.filter((question) => question.a === position).length / four.length;
+      assert.ok(share >= 0.15 && share <= 0.35, `${paper.title}, option ${"ABCD"[position]}: ${share}`);
+    }
+  }
+});
+
+test("questions do not ask about retired services or old names", () => {
+  // Explanations may still mention an old name, to help readers who know it.
+  const old = /TCO Calculator|Azure Blueprints|unmanaged disk|Azure AD\b|Azure Active Directory|Log Analytics agent|DDoS Protection Standard|Azure Stack|Azure CDN|Azure File Storage|PowerShell Core|Azure Security Center|Azure Security Benchmark/i;
+  for (const { id, q, opts } of questions) {
+    for (const text of [q, ...opts]) assert.doesNotMatch(text, old, id);
+  }
+});
