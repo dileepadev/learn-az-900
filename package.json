@@ -1,0 +1,16 @@
+{
+  "name": "learn-az-900",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Study notes and practice papers for exam AZ-900: Microsoft Azure Fundamentals",
+  "type": "module",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "start": "python3 -m http.server 4173",
+    "test": "node --test",
+    "lint": "npx --yes markdownlint-cli2",
+    "links": "python3 scripts/check_links.py"
+  }
+}
