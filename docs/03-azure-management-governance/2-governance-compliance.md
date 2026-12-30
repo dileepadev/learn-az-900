@@ -1,5 +1,7 @@
 # Describe Features and Tools in Azure for Governance and Compliance
 
+Last checked: 30 December 2026
+
 Table of Contents
 
 - [Describe Features and Tools in Azure for Governance and Compliance](#describe-features-and-tools-in-azure-for-governance-and-compliance)
@@ -7,14 +9,16 @@ Table of Contents
   - [Azure Policy](#azure-policy)
   - [Resource Locks](#resource-locks)
   - [Service Trust Portal](#service-trust-portal)
+  - [Azure Blueprints](#azure-blueprints)
+  - [Read More](#read-more)
 
 ## Microsoft Purview
 
 - **Microsoft Purview** is a comprehensive set of data governance, risk, and compliance solutions that helps organizations govern, protect, and manage their entire data estate.
 - Microsoft Purview provides:
   - **Data Map**: Automated data discovery and classification across your on-premises, multi-cloud, and SaaS data.
-  - **Data Catalog**: A business-friendly data discovery experience that allows users to find and understand data assets.
-  - **Data Estate Insights**: A bird's-eye view of the governance status of your data estate, showing sensitivity labels, classifications, and compliance information.
+  - **Unified Catalog**: One place where people can find data, understand it, and see who is responsible for it.
+  - **Information Protection and Data Loss Prevention**: Labels for sensitive data, and rules that stop it from being shared by mistake.
   - **Compliance Manager**: A tool that helps organizations manage compliance activities, track regulatory requirements, and assess their compliance posture.
 - Microsoft Purview brings together capabilities from the former Azure Purview and Microsoft 365 Compliance solutions into a unified platform.
 
@@ -28,7 +32,8 @@ Table of Contents
   - **Policy Initiatives**: A collection of policy definitions grouped together to achieve a broader goal. For example, a "Security" initiative might include multiple policies related to network security, encryption, and access control.
   - **Compliance Dashboard**: Provides a centralized view of the overall compliance state of your environment, showing which resources are compliant or non-compliant with assigned policies.
 - Azure Policy evaluates resources and marks them as compliant or non-compliant. It can also prevent non-compliant resources from being created.
-- Azure Policy can automatically **remediate** non-compliant resources by applying the required configuration.
+- A new policy does not delete or stop resources that already exist. It marks them as non-compliant. For some policies, Azure can then **remediate** them by applying the required configuration.
+- Azure Policy and Azure RBAC answer different questions. RBAC controls **who** can do something. Policy controls **what** the resources may look like, whoever creates them.
 - Azure Policy is inherited through the resource hierarchy (Management Groups → Subscriptions → Resource Groups → Resources).
 
 ## Resource Locks
@@ -51,4 +56,16 @@ Table of Contents
   - **Trust Documents**: Whitepapers, FAQs, and other documents that provide information about Microsoft's security, privacy, and compliance practices.
   - **Data Protection Resources**: Information about how Microsoft protects customer data, including encryption, data residency, and data handling practices.
 - The Service Trust Portal is available at [https://servicetrust.microsoft.com](https://servicetrust.microsoft.com).
-- Access to the Service Trust Portal requires signing in with a Microsoft cloud services account (Microsoft Entra account).
+- Anyone can open the portal. To download some documents, you must sign in with a Microsoft cloud services account (Microsoft Entra account).
+
+## Azure Blueprints
+
+- Azure Blueprints packaged policies, role assignments, and templates together. It never left preview, and Microsoft retires it on 31 January 2027.
+- It is not in the exam guide. Use deployment stacks and template specs instead.
+
+## Read More
+
+- [Learn about Microsoft Purview](https://learn.microsoft.com/purview/purview)
+- [What is Azure Policy?](https://learn.microsoft.com/azure/governance/policy/overview)
+- [Lock your resources to protect your infrastructure](https://learn.microsoft.com/azure/azure-resource-manager/management/lock-resources)
+- [Azure Blueprints retirement](https://learn.microsoft.com/azure/governance/blueprints/overview)
