@@ -1,5 +1,7 @@
 # Core Architectural Components of Azure
 
+Last checked: 30 December 2026
+
 Table of Contents
 
 - [Core Architectural Components of Azure](#core-architectural-components-of-azure)
@@ -16,6 +18,7 @@ Table of Contents
   - [Azure Subscriptions](#azure-subscriptions)
   - [Azure Management Groups](#azure-management-groups)
   - [Hierarchy of Resource Groups, Subscriptions, and Management Groups](#hierarchy-of-resource-groups-subscriptions-and-management-groups)
+  - [Read More](#read-more)
 
 ## Azure Accounts
 
@@ -23,8 +26,8 @@ Table of Contents
 - Popular Account types:
   - Azure Account - Pay-As-You-Go account
   - Azure Account - Enterprise Agreement (EA) account
-  - Azure Free Account - Free credits and some free services for 12 months
-  - Azure for Students Account - Free credits and some free services for 12 months
+  - Azure Free Account - A credit for the first 30 days, some services free for 12 months, and others always free within limits
+  - Azure for Students Account - A credit for 12 months and some free services, with no credit card
 
 ## Azure Datacenters
 
@@ -37,7 +40,7 @@ Table of Contents
 
 ### Azure Regions
 
-- An Azure region is a geographical area that contains one or more datacenters.
+- An Azure region is a geographical area that contains one or more datacenters, connected by a fast, low-latency network. Azure has more than 70 regions.
 - Each region is designed to provide high availability and low latency for Azure services and resources.
 - Azure regions are distributed globally, allowing customers to deploy resources close to their users, meet data residency requirements and ensure compliance with local regulations.
 - Examples of Azure regions include:
@@ -52,9 +55,10 @@ Table of Contents
 
 ### Azure Region Pairs
 
-- Azure region pairs are two regions within the same geography that are paired together for disaster recovery and high availability purposes.
-- Each region pair is designed to provide redundancy and failover capabilities in the event of a regional outage or disaster.
-- Azure automatically replicates resources and data between the paired regions, ensuring that if one region experiences an outage, the other region can take over and provide continuity of service.
+- Some Azure regions are paired with another region, almost always in the same geography.
+- A pair helps in two ways: Azure updates the two regions at different times, and in a very large outage it restores one region of each pair first.
+- **Pairing does not copy your resources.** Some services can use the pair, such as geo-redundant storage, but you have to choose that option. You still need your own recovery plan.
+- **Not every region has a pair.** Many newer regions rely on availability zones, and you can use any other region as a second location.
 - Examples of Azure region pairs include:
   - East US and West US
   - North Europe and West Europe
@@ -67,17 +71,18 @@ Table of Contents
 ### Azure Sovereign Regions
 
 - Azure sovereign regions are specialized regions that are designed to meet specific regulatory and compliance requirements for certain industries or government entities.
-- These regions are isolated from the global Azure infrastructure and are operated by Microsoft in partnership with local providers to ensure compliance with local laws and regulations.
+- These regions are isolated from the global Azure infrastructure and have their own portal and accounts. Some are operated by a local company instead of Microsoft.
 - Azure sovereign regions provide enhanced security, data residency, and compliance features to meet the needs of customers in regulated industries or government organizations.
 - Examples of Azure sovereign regions include:
   - Azure Government (US)
-  - Azure China (operated by 21Vianet)
-  - Azure Germany (operated by Deutsche Telekom)
-  - ... and many more.
+  - Azure in China (operated by 21Vianet)
+- Azure Germany was also a sovereign region. It closed on 29 October 2021. The Germany regions you see today are normal Azure regions.
+- Do not confuse these with Microsoft Sovereign Cloud, a newer offer that adds controls for data location and access, mainly for customers in Europe.
 
 ## Azure Availability Zones
 
-- Azure Availability Zones are physically separate locations (datacenters) within an Azure region that provide high availability and fault tolerance for Azure services and resources.
+- Azure Availability Zones are physically separate groups of one or more datacenters within an Azure region. A region with zones has at least three.
+- Not every region has availability zones.
 - Each Availability Zone is equipped with independent power, cooling, and networking to ensure that if one zone experiences an outage, the other zones can continue to operate.
 - Availability Zones are designed to protect applications and data from datacenter failures, providing a higher level of availability and resilience.
 - Examples of Azure services that support Availability Zones include:
@@ -130,7 +135,7 @@ Table of Contents
   - Grouping subscriptions by project or application (e.g., Project A, Project B)
 - Management groups provide a way to organize and manage Azure subscriptions effectively, allowing you to apply governance, policies, and access control consistently across your organization.
 - 10,000 management groups can be created in a single directory.
-- 6 levels of depth can be created in the management group hierarchy.
+- 6 levels of depth can be created in the management group hierarchy, not counting the root level or the subscription level.
 
 ## Hierarchy of Resource Groups, Subscriptions, and Management Groups
 
@@ -140,3 +145,10 @@ Table of Contents
   - **Resource Groups**: At the lowest level of the hierarchy, resource groups are used to hold related Azure resources. They provide a way to manage and organize resources based on their lifecycle, permissions, and billing. Each resource group can contain multiple resources but a resource can only belong to one resource group.
   - **Resources**: At the lowest level of the hierarchy, resources are instances of Azure services that can be created, managed, and used in Azure. Each resource has a unique identifier and is associated with a specific Azure region, resource group, and subscription.
 - This hierarchy allows for effective organization and management of Azure resources, providing a way to apply governance, policies, and access control at different levels of the hierarchy based on the needs of the organization.
+
+## Read More
+
+- [What are Azure regions?](https://learn.microsoft.com/azure/reliability/regions-overview)
+- [Azure region pairs and nonpaired regions](https://learn.microsoft.com/azure/reliability/regions-paired)
+- [What are availability zones?](https://learn.microsoft.com/azure/reliability/availability-zones-overview)
+- [What are Azure management groups?](https://learn.microsoft.com/azure/governance/management-groups/overview)
