@@ -11,6 +11,12 @@ Changes are organized into the following categories:
 
 ## [Unreleased]
 
+- Nothing yet. Plans are in [TODO.md](TODO.md).
+
+## [0.1.0] - 2026-12-31
+
+The first release: study notes and practice papers for the AZ-900 exam, in one web app.
+
 ### Added
 
 - **Practice lab:** 10 papers with 400 questions, an explanation for every answer, flags, and a score for each exam area. Answers are saved in the browser.
@@ -36,4 +42,11 @@ Changes are organized into the following categories:
 
 - Questions about services that are retired, such as the TCO Calculator, Azure Blueprints, and unmanaged disks.
 
-[Unreleased]: https://github.com/dileepadev/learn-az-900/commits/main
+### Known limits
+
+- Facts were checked against Microsoft Learn on 30 December 2026. Azure changes often.
+- The practice questions are written for this project. They are not real exam questions.
+- In many questions the correct option is the longest one. [TODO.md](TODO.md) lists this for a later release.
+
+[Unreleased]: https://github.com/dileepadev/learn-az-900/compare/v0.1.0...HEAD
+[0.1.0]: https://github.com/dileepadev/learn-az-900/releases/tag/v0.1.0
