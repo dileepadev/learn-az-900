@@ -19,8 +19,8 @@ Table of Contents:
 
 - [01 Cloud Concepts](./docs/01-cloud-concepts)
   - [Cloud Computing](./docs/01-cloud-concepts/1-cloud-computing.md)
-  - [Cloud Benefits](./docs/01-cloud-concepts/2.cloud-benifits.md)
-  - [Cloud Service Types](./docs/01-cloud-concepts/3.cloud-service-types.md)
+  - [Cloud Benefits](./docs/01-cloud-concepts/2-cloud-benefits.md)
+  - [Cloud Service Types](./docs/01-cloud-concepts/3-cloud-service-types.md)
 - [02 Azure Architecture and Services](./docs/02-azure-architecture-services)
   - [Azure Architectural Components](./docs/02-azure-architecture-services/1-azure-architectural-components.md)
   - [Azure Compute and Networking Services](./docs/02-azure-architecture-services/2-azure-compute-networking.md)

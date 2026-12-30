@@ -4,8 +4,8 @@ export const MODULES = [
     title: "Cloud Concepts",
     lessons: [
       { id: "1-cloud-computing", title: "Cloud Computing", path: "docs/01-cloud-concepts/1-cloud-computing.md" },
-      { id: "2-cloud-benefits", title: "Cloud Benefits", path: "docs/01-cloud-concepts/2.cloud-benifits.md" },
-      { id: "3-cloud-service-types", title: "Cloud Service Types", path: "docs/01-cloud-concepts/3.cloud-service-types.md" }
+      { id: "2-cloud-benefits", title: "Cloud Benefits", path: "docs/01-cloud-concepts/2-cloud-benefits.md" },
+      { id: "3-cloud-service-types", title: "Cloud Service Types", path: "docs/01-cloud-concepts/3-cloud-service-types.md" }
     ]
   },
   {

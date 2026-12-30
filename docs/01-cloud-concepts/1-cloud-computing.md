@@ -28,7 +28,7 @@ Table of Contents
 ## Shared Responsibility Model
 
 - In cloud computing, the shared responsibility model defines the division of responsibilities between the cloud service provider and the customer.
-- See more details in the [Cloud Service Types / Shared Responsibility Model](./3.cloud-service-types.md#shared-responsibility-model) section.
+- See more details in the [Cloud Service Types / Shared Responsibility Model](./3-cloud-service-types.md#shared-responsibility-model) section.
 
 ## Cloud Models
 
