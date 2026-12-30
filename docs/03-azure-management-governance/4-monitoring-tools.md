@@ -1,14 +1,17 @@
 # Describe Monitoring Tools in Azure
 
+Last checked: 30 December 2026
+
 Table of Contents
 
 - [Describe Monitoring Tools in Azure](#describe-monitoring-tools-in-azure)
   - [Azure Advisor](#azure-advisor)
   - [Azure Service Health](#azure-service-health)
   - [Azure Monitor](#azure-monitor)
-    - [Azure Log Analytics](#azure-log-analytics)
+    - [Log Analytics](#log-analytics)
     - [Azure Monitor Alerts](#azure-monitor-alerts)
     - [Application Insights](#application-insights)
+  - [Read More](#read-more)
 
 ## Azure Advisor
 
@@ -48,11 +51,12 @@ Table of Contents
   - **Metrics**: Numerical values that describe some aspect of a system at a particular point in time. They are lightweight and capable of supporting near real-time scenarios.
   - **Logs**: Events that occurred within the system. They can contain different kinds of data and may be structured or free-form text with a timestamp.
 
-### Azure Log Analytics
+### Log Analytics
 
-- **Azure Log Analytics** is a tool in the Azure portal used to write and run log queries on the data collected by Azure Monitor.
+- **Log Analytics** is a tool in the Azure portal used to write and run log queries on the data collected by Azure Monitor.
 - It supports both simple and complex queries, including data analysis and visualization.
 - Log Analytics uses the **Kusto Query Language (KQL)** to query and analyze log data from Azure Monitor.
+- The logs are stored in a **Log Analytics workspace**. One workspace can collect data from many resources.
 - You can use Log Analytics to explore data, identify trends, analyze patterns, and gain insights from your logs.
 
 ### Azure Monitor Alerts
@@ -71,12 +75,19 @@ Table of Contents
 
 ### Application Insights
 
-- **Application Insights** is an Application Performance Management (APM) service within Azure Monitor that helps developers monitor and diagnose issues with their live web applications.
+- **Azure Monitor Application Insights** is an application performance monitoring (APM) feature of Azure Monitor that helps developers monitor and diagnose issues with their live web applications.
 - Key features include:
   - **Request Rates, Response Times, and Failure Rates**: Monitor the performance of your application endpoints.
   - **Dependency Tracking**: Track calls to external services such as databases, REST APIs, and other dependencies to identify performance bottlenecks.
   - **Page Views and Load Performance**: Monitor client-side performance and user experience.
   - **Exception Tracking**: Capture and analyze exceptions thrown by your application.
   - **User Telemetry**: Track user sessions, custom events, and usage patterns.
-- Application Insights can be configured by installing an SDK (Software Development Kit) in your application or by using the Application Insights agent (for supported platforms without code changes).
+- You can turn it on without code changes for some hosting options, such as Azure App Service, or add it to your code. Microsoft recommends OpenTelemetry, an open standard for collecting telemetry.
 - It supports applications built on multiple platforms, including .NET, Node.js, Java, and Python.
+
+## Read More
+
+- [Introduction to Azure Advisor](https://learn.microsoft.com/azure/advisor/advisor-overview)
+- [What is Azure Service Health?](https://learn.microsoft.com/azure/service-health/overview)
+- [Azure Monitor overview](https://learn.microsoft.com/azure/azure-monitor/fundamentals/overview)
+- [Application Insights overview](https://learn.microsoft.com/azure/azure-monitor/app/app-insights-overview)

@@ -1,5 +1,7 @@
 # Benefits of Using Cloud Services
 
+Last checked: 30 December 2026
+
 Table of Contents
 
 - [Benefits of Using Cloud Services](#benefits-of-using-cloud-services)
@@ -12,8 +14,9 @@ Table of Contents
     - [6. Governance](#6-governance)
     - [7. Manageability](#7-manageability)
   - [Scalability and Elasticity](#scalability-and-elasticity)
-    - [Scalability (Manual Scaling)](#scalability-manual-scaling)
-    - [Elasticity (Automatic Scaling)](#elasticity-automatic-scaling)
+    - [Scalability](#scalability)
+    - [Elasticity](#elasticity)
+  - [Read More](#read-more)
 
 ## Benefits of the Cloud
 
@@ -24,7 +27,7 @@ The cloud offers several benefits to organizations, including:
 - Cloud providers typically offer high availability (also known as uptime), ensuring that services and applications are accessible to users at all times.
 - This is achieved through redundant infrastructure, data replication, and failover mechanisms, which help minimize downtime and ensure business continuity.
 - SLAs (Service Level Agreements) provided by cloud providers often guarantee a certain level of uptime, giving organizations confidence in the reliability of their cloud services.
-- Microsoft Azure offers a 99.9% uptime guarantee for its services, which means that customers can expect minimal downtime and high availability for their applications and data hosted in the Azure cloud.
+- In Azure, each service has its own SLA, and the number depends on how you deploy it. For example, two or more virtual machines in two or more availability zones have an SLA of 99.99%, which is higher than for a single machine.
 
 ### 2. Scalability
 
@@ -53,14 +56,14 @@ The cloud offers several benefits to organizations, including:
 ### 7. Manageability
 
 - Cloud providers typically offer management tools and services that allow organizations to easily monitor and manage their resources and applications in the cloud.
-- Management of the cloud means that managing cloud resources.
-- Management in the cloud means that managing the cloud environment itself and resources.
+- **Management of the cloud** is about your resources: scaling them automatically, deploying them from templates, watching their health, and getting alerts.
+- **Management in the cloud** is about how you work with them: through the Azure portal, the command line, APIs, or PowerShell.
 
 ## Scalability and Elasticity
 
-### Scalability (Manual Scaling)
+### Scalability
 
-- Refers to the ability of a system to handle increased load by adding resources
+- Refers to the ability of a system to handle more or less load by changing its resources. You can do this by hand or automatically.
 - Types of Scalability:
     1. **Vertical Scaling (Scaling Up or Down)**:  
        - Vertical scaling is focused on increasing or decreasing the capabilities of resources.  
@@ -69,7 +72,12 @@ The cloud offers several benefits to organizations, including:
        - Horizontal scaling is adding or subtracting the number of resources.
        - This involves adding more instances or servers to distribute the load across multiple resources. For example, adding more virtual machines to a load balancer in Azure to handle increased traffic.
 
-### Elasticity (Automatic Scaling)
+### Elasticity
 
 - Refers to the ability of a system to automatically adjust resources based on demand.
-- Auto-Scaling: This is a feature provided by cloud providers that allows resources to be automatically provisioned or deprovisioned based on predefined rules and conditions. For example, Azure Auto-Scale can automatically adjust the number of instances in an Azure App Service based on CPU usage or request count.
+- Auto-Scaling: This is a feature provided by cloud providers that allows resources to be automatically provisioned or deprovisioned based on predefined rules and conditions. For example, Azure autoscale can automatically adjust the number of instances in an Azure App Service based on CPU usage or request count.
+
+## Read More
+
+- [Reliability in Azure](https://learn.microsoft.com/azure/reliability/overview)
+- [Autoscale in Azure Monitor](https://learn.microsoft.com/azure/azure-monitor/autoscale/autoscale-overview)

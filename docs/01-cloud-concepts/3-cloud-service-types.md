@@ -1,12 +1,16 @@
 # Cloud Service Types
 
+Last checked: 30 December 2026
+
 Table of Contents
 
 - [Cloud Service Types](#cloud-service-types)
   - [Infrastructure as a Service (IaaS)](#infrastructure-as-a-service-iaas)
   - [Platform as a Service (PaaS)](#platform-as-a-service-paas)
   - [Software as a Service (SaaS)](#software-as-a-service-saas)
+  - [Choosing a Service Type](#choosing-a-service-type)
   - [Shared Responsibility Model](#shared-responsibility-model)
+  - [Read More](#read-more)
 
 ## Infrastructure as a Service (IaaS)
 
@@ -14,6 +18,7 @@ Table of Contents
 - Customers can rent virtual machines, storage, and networking resources on a pay-as-you-go basis.
 - IaaS allows organizations to avoid the cost and complexity of purchasing and managing physical servers and data centers.
 - Focus on managing applications, data, runtime, middleware, and the operating system while the cloud provider manages the underlying infrastructure.
+- Azure examples: Azure Virtual Machines, Azure Virtual Network, and managed disks.
 
 ## Platform as a Service (PaaS)
 
@@ -21,14 +26,25 @@ Table of Contents
 - It includes tools and services for application development, testing, and deployment.
 - PaaS enables developers to focus on building applications rather than managing infrastructure.
 - Focus on managing applications and data while the cloud provider manages the underlying infrastructure and platform.
+- Azure examples: Azure App Service, Azure SQL Database, and Azure Functions.
 
 ## Software as a Service (SaaS)
 
 - Software as a Service (SaaS) provides access to software applications over the internet.
 - Customers can use the software without having to install or manage it on their own devices.
-- Examples include email services, customer relationship management (CRM) software, and collaboration tools.
+- Examples are Microsoft 365 for email and collaboration, and Dynamics 365 for customer relationship management (CRM).
 - SaaS allows users to access applications from any device with an internet connection, providing flexibility and ease of use.
 - Focus on using the software and managing data within the application while the cloud provider manages everything else, including the application itself.
+
+## Choosing a Service Type
+
+| Type | Choose it when | Example |
+| --- | --- | --- |
+| **IaaS** | You need control over the operating system, or you want to move a server to the cloud without changing it | An old application that needs a certain Windows Server setting |
+| **PaaS** | You want to write and run your own app, and leave patching and scaling to Azure | A web app and its database |
+| **SaaS** | A finished product already does the job | Email for the whole company |
+
+More control means more work: IaaS gives you the most of both, and SaaS the least.
 
 ## Shared Responsibility Model
 
@@ -56,3 +72,8 @@ Table of Contents
 
 - Understanding the shared responsibility model is crucial for ensuring security and compliance in the cloud.
 - Customers must be aware of their responsibilities and take appropriate measures to protect their data and applications in the cloud.
+
+## Read More
+
+- [Shared responsibility in the cloud](https://learn.microsoft.com/azure/security/fundamentals/shared-responsibility)
+- [Choose an Azure compute service](https://learn.microsoft.com/azure/architecture/guide/technology-choices/compute-decision-tree)
