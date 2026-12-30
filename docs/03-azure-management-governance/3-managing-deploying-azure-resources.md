@@ -1,5 +1,7 @@
 # Describe Features and Tools for Managing and Deploying Azure Resources
 
+Last checked: 30 December 2026
+
 Table of Contents
 
 - [Describe Features and Tools for Managing and Deploying Azure Resources](#describe-features-and-tools-for-managing-and-deploying-azure-resources)
@@ -13,6 +15,7 @@ Table of Contents
   - [ARM Templates](#arm-templates)
   - [Bicep](#bicep)
   - [JavaScript Object Notation (JSON)](#javascript-object-notation-json)
+  - [Read More](#read-more)
 
 ## Azure Portal
 
@@ -33,7 +36,8 @@ Table of Contents
   - **No Local Installation Required**: Cloud Shell is accessible from the Azure portal, requiring no local installation or configuration.
   - **Authenticated and Configured**: Cloud Shell is automatically authenticated with your Azure credentials and comes pre-configured with common Azure tools.
   - **Pre-installed Tools**: Comes with commonly used Azure tools pre-installed, including Azure CLI, Azure PowerShell, Terraform, kubectl, and others.
-  - **Persistent Storage**: Provides 5 GB of persistent storage through an attached Azure Files share to persist files across sessions.
+  - **Persistent Storage**: Keeps your files between sessions in a 5 GB Azure Files share. Cloud Shell is free, but you pay for this storage.
+  - **Temporary Sessions**: Each session runs on a temporary machine and ends after 20 minutes without activity.
 - Cloud Shell can be accessed through the Azure portal, shell.azure.com, Microsoft Learn, or the Azure mobile app.
 
 ## Azure CLI
@@ -58,9 +62,9 @@ Table of Contents
 - Azure Arc allows you to manage the following resource types using Azure tools and services:
   - **Servers**: Manage physical and virtual machines running Windows or Linux outside of Azure, as if they were running in Azure.
   - **Kubernetes Clusters**: Attach and configure Kubernetes clusters running anywhere, enabling consistent management and governance.
-  - **Azure Data Services**: Run Azure data services such as Azure SQL Managed Instance and Azure Arc-enabled PostgreSQL on any Kubernetes infrastructure.
+  - **Azure Data Services**: Run Azure SQL Managed Instance on-premises, at the edge, or in another cloud, using Kubernetes.
   - **SQL Server**: Extend Azure services to SQL Server instances hosted outside of Azure.
-  - **Virtual Machines (Preview)**: Provision and manage virtual machines in on-premises environments through Azure Arc.
+  - **Virtual Machines**: Create, resize, and delete virtual machines that run on Azure Local or VMware in your own data center.
 - Azure Arc enables you to use Azure tools such as Azure portal, Azure Policy, Azure Monitor, and Microsoft Defender for Cloud consistently across all your resources regardless of where they are hosted.
 
 ## Azure Resource Manager (ARM)
@@ -104,7 +108,7 @@ Table of Contents
 ## Bicep
 
 - **Bicep** is a domain-specific language (DSL) that uses a declarative syntax to deploy Azure resources.
-- Bicep is designed to be a simpler and more readable alternative to JSON-based ARM templates.
+- Bicep is designed to be a simpler and more readable alternative to JSON-based ARM templates. Microsoft recommends it for new Azure templates.
 - Key benefits include:
   - **Simpler Syntax**: Bicep provides a cleaner, more concise syntax compared to ARM template JSON, making templates easier to read and write.
   - **Automatic Dependency Management**: Bicep automatically detects dependencies between resources, so you don't need to explicitly define them.
@@ -125,3 +129,12 @@ Table of Contents
   - **Structured Data**: JSON allows for the representation of complex data structures, including nested objects and arrays, making it suitable for defining infrastructure configurations.
   - **Validation**: JSON can be validated against a schema to ensure that the data conforms to expected formats and structures, which is particularly useful for ARM templates to catch errors before deployment.
   - **Integration**: JSON is commonly used in APIs and configuration files, making it a standard format for defining and managing resources in Azure and other cloud platforms.
+
+## Read More
+
+- [What is the Azure portal?](https://learn.microsoft.com/azure/azure-portal/azure-portal-overview)
+- [What is Azure Cloud Shell?](https://learn.microsoft.com/azure/cloud-shell/overview)
+- [Choose the right Azure command-line tool](https://learn.microsoft.com/cli/azure/choose-the-right-azure-command-line-tool)
+- [Azure Arc overview](https://learn.microsoft.com/azure/azure-arc/overview)
+- [What is Azure Resource Manager?](https://learn.microsoft.com/azure/azure-resource-manager/management/overview)
+- [What is Bicep?](https://learn.microsoft.com/azure/azure-resource-manager/bicep/overview)
