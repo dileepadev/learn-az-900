@@ -1,149 +1,90 @@
 # Learn AZ-900
 
-This repository contains the materials and resources for the AZ-900: Microsoft Azure Fundamentals course for the year 2026. The course is designed to provide foundational knowledge of Microsoft Azure services and cloud computing concepts.
+[![CI](https://github.com/dileepadev/learn-az-900/actions/workflows/ci.yml/badge.svg)](https://github.com/dileepadev/learn-az-900/actions/workflows/ci.yml)
+[![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
+
+Free study notes and practice papers for the [AZ-900: Microsoft Azure Fundamentals](https://learn.microsoft.com/credentials/certifications/azure-fundamentals/) exam, in plain English. You do not need any experience with Azure.
+
+**Open the web app: <https://dileepadev.github.io/learn-az-900/>**
 
 ![AZ-900 Course 2026](./assets/cover.png)
 
-Table of Contents:
+## Start here
 
-- [Learn AZ-900](#learn-az-900)
-  - [Content](#content)
-  - [Interactive Web App](#interactive-web-app)
-  - [Practice Test Web App](#practice-test-web-app)
-  - [Skills measured as of January 14, 2026](#skills-measured-as-of-january-14-2026)
-    - [Describe cloud concepts (25–30%)](#describe-cloud-concepts-2530)
-    - [Describe Azure architecture and services (35–40%)](#describe-azure-architecture-and-services-3540)
-    - [Describe Azure management and governance (30–35%)](#describe-azure-management-and-governance-3035)
+1. **Read the notes** below, or in the [web app](https://dileepadev.github.io/learn-az-900/#theory).
+2. **Take a practice paper** in the [practice lab](https://dileepadev.github.io/learn-az-900/#practice).
+3. **Read the explanations** for the questions you missed, then go back to the notes.
+4. Before you book the exam, try the free [practice assessment](https://learn.microsoft.com/credentials/certifications/azure-fundamentals/practice/assessment?assessment-type=practice&assessmentId=23) from Microsoft.
 
-## Content
+## The notes
 
-- [01 Cloud Concepts](./docs/01-cloud-concepts)
-  - [Cloud Computing](./docs/01-cloud-concepts/1-cloud-computing.md)
-  - [Cloud Benefits](./docs/01-cloud-concepts/2-cloud-benefits.md)
-  - [Cloud Service Types](./docs/01-cloud-concepts/3-cloud-service-types.md)
-- [02 Azure Architecture and Services](./docs/02-azure-architecture-services)
-  - [Azure Architectural Components](./docs/02-azure-architecture-services/1-azure-architectural-components.md)
-  - [Azure Compute and Networking Services](./docs/02-azure-architecture-services/2-azure-compute-networking.md)
-  - [Azure Storage Services](./docs/02-azure-architecture-services/3-azure-storage.md)
-  - [Azure Identity, Access, and Security](./docs/02-azure-architecture-services/4-azure-identity-access-security.md)
-- [03 Azure Management and Governance](./docs/03-azure-management-governance)
-  - [Cost Management in Azure](./docs/03-azure-management-governance/1-cost-management.md)
-  - [Features and Tools for Governance and Compliance](./docs/03-azure-management-governance/2-governance-compliance.md)
-  - [Features and Tools for Managing and Deploying Azure Resources](./docs/03-azure-management-governance/3-managing-deploying-azure-resources.md)
-  - [Monitoring Tools in Azure](./docs/03-azure-management-governance/4-monitoring-tools.md)
+The notes follow the [AZ-900 study guide](https://learn.microsoft.com/credentials/certifications/resources/study-guides/az-900), with the skills measured as of **July 20, 2026**.
 
-## Interactive Web App
+### Cloud concepts (25–30%)
 
-You can find the deployed interactive AZ-900 study hub at: <https://dileepadev.github.io/learn-az-900/>
+- [Cloud computing](./docs/01-cloud-concepts/1-cloud-computing.md)
+- [Cloud benefits](./docs/01-cloud-concepts/2-cloud-benefits.md)
+- [Cloud service types](./docs/01-cloud-concepts/3-cloud-service-types.md)
 
-## Practice Test Web App
+### Azure architecture and services (35–40%)
 
-The interactive AZ-900 study hub now lives at the repository root. It combines:
+- [Architectural components](./docs/02-azure-architecture-services/1-azure-architectural-components.md)
+- [Compute and networking](./docs/02-azure-architecture-services/2-azure-compute-networking.md)
+- [Storage](./docs/02-azure-architecture-services/3-azure-storage.md)
+- [Identity, access, and security](./docs/02-azure-architecture-services/4-azure-identity-access-security.md)
 
-- theory content rendered from the markdown files in `docs/`
-- the interactive AZ-900 practice lab
+### Azure management and governance (30–35%)
 
-Features included:
+- [Cost management](./docs/03-azure-management-governance/1-cost-management.md)
+- [Governance and compliance](./docs/03-azure-management-governance/2-governance-compliance.md)
+- [Managing and deploying resources](./docs/03-azure-management-governance/3-managing-deploying-azure-resources.md)
+- [Monitoring tools](./docs/03-azure-management-governance/4-monitoring-tools.md)
 
-- 10 full practice papers
-- 400 questions aligned to the January 14, 2026 study guide
-- Saved browser progress for each paper
-- Flagged questions, instant scoring, and domain breakdown review
+### Beyond the exam
 
-Local preview:
+Not in the exam, but good to know: [Microsoft Foundry](./docs/04-beyond-the-exam/1-microsoft-foundry.md), the place in Azure to build AI apps and agents.
+
+## The practice lab
+
+- 10 papers with 40 questions each. Every paper follows the weights of the exam areas.
+- An explanation for every answer.
+- You can flag questions, and see your score for each exam area.
+- Your answers stay in your browser. There is no account, and nothing is sent to a server.
+
+These are practice questions written for this project. **They are not real exam questions.**
+
+## Run it on your computer
+
+The web app is plain HTML, CSS, and JavaScript, with no build step. You need [Node.js](https://nodejs.org/) 22 or later, and Python 3.
 
 ```bash
-python -m http.server 4173
+git clone https://github.com/dileepadev/learn-az-900.git
 ```
 
-GitHub Pages deployment:
+```bash
+cd learn-az-900
+```
 
-1. Push the repository to GitHub.
-2. Open **Settings > Pages**.
-3. Set **Source** to **Deploy from a branch**.
-4. Choose the `main` branch and the `/ (root)` folder.
-5. Save the configuration.
+```bash
+npm start
+```
 
-## Skills measured as of January 14, 2026
+Then open <http://localhost:4173>. To run the tests:
 
-### Describe cloud concepts (25–30%)
+```bash
+npm test
+```
 
-- Describe cloud computing
-  - Define cloud computing
-  - Describe the shared responsibility model
-  - Define cloud models, including public, private, and hybrid
-  - Identify appropriate use cases for each cloud model
-  - Describe the consumption-based model
-  - Compare cloud pricing models
-  - Describe serverless
+GitHub Pages publishes the `main` branch, so every merged change goes live after a few minutes.
 
-- Describe the benefits of using cloud services
-  - Describe the benefits of high availability and scalability in the cloud
-  - Describe the benefits of reliability and predictability in the cloud
-  - Describe the benefits of security and governance in the cloud
-  - Describe the benefits of manageability in the cloud
+## How current is it?
 
-- Describe cloud service types
-  - Describe infrastructure as a service (IaaS)
-  - Describe platform as a service (PaaS)
-  - Describe software as a service (SaaS)
-  - Identify appropriate use cases for each cloud service type (IaaS, PaaS, and SaaS)
+Azure changes often. Each page shows the date it was last checked against Microsoft Learn. When these notes and the official documentation disagree, trust the documentation, and please [open an issue](https://github.com/dileepadev/learn-az-900/issues/new/choose).
 
-### Describe Azure architecture and services (35–40%)
+## Contribute
 
-- Describe the core architectural components of Azure
-  - Describe Azure regions, region pairs, and sovereign regions
-  - Describe availability zones
-  - Describe Azure datacenters
-  - Describe Azure resources and resource groups
-  - Describe subscriptions
-  - Describe management groups
-  - Describe the hierarchy of resource groups, subscriptions, and management groups
+Corrections are very welcome, especially for facts that have changed. Start with [CONTRIBUTING.md](CONTRIBUTING.md). Plans are in [TODO.md](TODO.md), and past changes are in [CHANGELOG.md](CHANGELOG.md).
 
-- Describe Azure compute and networking services
-  - Compare compute types, including containers, virtual machines, and functions
-  - Describe virtual machine options, including Azure virtual machines, Azure Virtual Machine Scale Sets, availability sets, and Azure Virtual Desktop
-  - Describe the resources required for virtual machines
-  - Describe application hosting options, including web apps, containers, and virtual machines
-  - Describe virtual networking, including the purpose of Azure virtual networks, Azure virtual subnets, peering, Azure DNS, Azure VPN Gateway, and ExpressRoute
-  - Define public and private endpoints
+## License
 
-- Describe Azure storage services
-  - Compare Azure Storage services
-  - Describe storage tiers
-  - Describe redundancy options
-  - Describe storage account options and storage types
-  - Identify options for moving files, including AzCopy, Azure Storage Explorer, and Azure File Sync
-  - Describe migration options, including Azure Migrate and Azure Data Box
-
-- Describe Azure identity, access, and security
-  - Describe directory services in Azure, including Microsoft Entra ID and Microsoft Entra Domain Services
-  - Describe authentication methods in Azure, including single sign-on (SSO), multifactor authentication (MFA), and passwordless
-  - Describe external identities in Azure
-  - Describe Microsoft Entra Conditional Access
-  - Describe Azure role-based access control (RBAC)
-  - Describe the concept of Zero Trust
-  - Describe the purpose of the defense-in-depth model
-  - Describe the purpose of Microsoft Defender for Cloud
-
-### Describe Azure management and governance (30–35%)
-
-- Describe cost management in Azure
-  - Describe factors that can affect costs in Azure
-  - Explore the pricing calculator
-  - Describe cost management capabilities in Azure
-  - Describe the purpose of tags
-- Describe features and tools in Azure for governance and compliance
-  - Describe the purpose of Microsoft Purview in Azure
-  - Describe the purpose of Azure Policy
-  - Describe the purpose of resource locks
-- Describe features and tools for managing and deploying Azure resources
-  - Describe the Azure portal
-  - Describe Azure Cloud Shell, including Azure Command-Line Interface (CLI) and Azure PowerShell
-  - Describe the purpose of Azure Arc
-  - Describe infrastructure as code (IaC)
-  - Describe Azure Resource Manager (ARM) and ARM templates
-- Describe monitoring tools in Azure
-  - Describe the purpose of Azure Advisor
-  - Describe Azure Service Health
-  - Describe Azure Monitor, including Log Analytics, Azure Monitor alerts, and Application Insights
+[MIT](LICENSE). This is a community project. It is not made or endorsed by Microsoft.
