@@ -1,12 +1,17 @@
 import { MODULES } from "./data/modules.js";
 import { PAPERS, TOTAL_QUESTIONS, DOMAIN_INFO } from "./data/papers.js";
+import { SECTION_PREFIX, headingSlug, lessonHash, parseLessonHash, resolveNoteLink } from "./lib/links.js";
 
 // Saved answers are option positions. Use a new version when the options move.
 const STORAGE_KEY = "az900-practice-state-v2";
 const OPTION_LABELS = ["A", "B", "C", "D", "E", "F"];
 const REVIEW_FILTERS = ["all", "incorrect", "flagged"];
+const REPOSITORY_URL = "https://github.com/dileepadev/learn-az-900";
+const SITE_TITLE = "Learn AZ-900";
+const LESSONS = MODULES.flatMap((module) => module.lessons);
 
 const root = document.getElementById("app");
+const appStatus = document.getElementById("appStatus");
 const heroTotalQuestions = document.getElementById("heroTotalQuestions");
 const heroTotalPapers = document.getElementById("heroTotalPapers");
 const themeToggle = document.getElementById("themeToggle");
@@ -21,79 +26,172 @@ const views = {
 
 const moduleNavContainer = document.getElementById("moduleNav");
 const docContent = document.getElementById("docContent");
+const moduleList = document.getElementById("moduleList");
+const smallScreen = window.matchMedia("(max-width: 900px)");
+
+let openLessonId = null;
+let lessonRequest = 0;
 
 const state = loadState();
 
 initialize();
 
 function initializeRouter() {
-  window.addEventListener('hashchange', handleRoute);
-  
-  if (moduleNavContainer) {
-    let navHtml = '';
-    MODULES.forEach(mod => {
-      navHtml += `<h4 style="margin: 0 0 8px; font-size: 1rem; color: var(--ink);">${mod.title}</h4>`;
-      navHtml += `<div style="display: flex; flex-direction: column; gap: 4px; margin-bottom: 24px;">`;
-      mod.lessons.forEach(lesson => {
-        navHtml += `<a href="#doc-${lesson.id}" class="doc-link" data-path="${lesson.path}">${lesson.title}</a>`;
-      });
-      navHtml += `</div>`;
-    });
-    moduleNavContainer.innerHTML = navHtml;
-  }
+  window.addEventListener("hashchange", handleRoute);
+  smallScreen.addEventListener("change", () => {
+    moduleList.open = !smallScreen.matches || openLessonId === null;
+  });
+
+  moduleNavContainer.innerHTML = MODULES.map((module) => `
+    <section>
+      <h4>${escapeHtml(module.title)}</h4>
+      ${module.lessons
+        .map((lesson) => `<a href="${lessonHash(lesson.id)}" class="doc-link">${escapeHtml(lesson.title)}</a>`)
+        .join("")}
+    </section>
+  `).join("");
+
   handleRoute();
 }
 
 function setActiveNav(navId) {
-  document.querySelectorAll('.top-nav .text-button').forEach(btn => {
-    btn.classList.remove('active');
-    btn.style.fontWeight = '';
+  document.querySelectorAll(".top-nav .text-button").forEach((link) => {
+    const isActive = link.id === navId;
+    link.classList.toggle("active", isActive);
+    if (isActive) {
+      link.setAttribute("aria-current", "page");
+    } else {
+      link.removeAttribute("aria-current");
+    }
   });
-  if (navId) {
-    const el = document.getElementById(navId);
-    if (el) el.classList.add('active');
+}
+
+function showView(name, navId, title) {
+  for (const [viewName, element] of Object.entries(views)) {
+    element.style.display = viewName === name ? "" : "none";
+  }
+  setActiveNav(navId);
+  document.title = title ? `${title} | ${SITE_TITLE}` : SITE_TITLE;
+}
+
+function handleRoute() {
+  const hash = window.location.hash;
+  const lessonRoute = parseLessonHash(hash);
+  const lesson = lessonRoute && LESSONS.find((item) => item.id === lessonRoute.lessonId);
+
+  if (lesson) {
+    showView("theory", "navTheory", lesson.title);
+    openLesson(lesson, lessonRoute.section);
+  } else if (hash === "#theory" || lessonRoute) {
+    showView("theory", "navTheory", "Theory");
+    closeLesson();
+    window.scrollTo({ top: 0, behavior: "instant" });
+  } else if (hash === "#practice") {
+    showView("practice", "navPractice", "Practice");
+    render();
+    window.scrollTo({ top: 0, behavior: "instant" });
+  } else {
+    showView("home", null, "");
+    window.scrollTo({ top: 0, behavior: "instant" });
   }
 }
 
-async function handleRoute() {
-  const hash = window.location.hash;
-  
-  Object.values(views).forEach(el => el.style.display = 'none');
-
-  if (hash === '#theory') {
-    views.theory.style.display = 'grid';
-    setActiveNav('navTheory');
-  } else if (hash === '#practice') {
-    views.practice.style.display = 'block';
-    setActiveNav('navPractice');
-  } else if (hash.startsWith('#doc-')) {
-    views.theory.style.display = 'grid';
-    setActiveNav('navTheory');
-    
-    // reset nav styling
-    document.querySelectorAll('.doc-link').forEach(l => l.classList.remove('active'));
-    const targetLink = document.querySelector(`.doc-link[href="${hash}"]`);
-    
-    if (targetLink) {
-      targetLink.classList.add('active');
-      const docPath = targetLink.getAttribute('data-path');
-      docContent.innerHTML = '<em>Loading...</em>';
-      try {
-        const response = await fetch(`./${docPath}`);
-        if (!response.ok) throw new Error('File not found');
-        const markdown = await response.text();
-        docContent.innerHTML = marked.parse(markdown);
-      } catch (err) {
-        docContent.innerHTML = `<em style="color: var(--danger);">Failed to load document: ${err.message}</em>`;
-      }
+function markOpenLesson(lessonId) {
+  openLessonId = lessonId;
+  moduleNavContainer.querySelectorAll(".doc-link").forEach((link) => {
+    const isActive = lessonId !== null && link.getAttribute("href") === lessonHash(lessonId);
+    link.classList.toggle("active", isActive);
+    if (isActive) {
+      link.setAttribute("aria-current", "page");
+    } else {
+      link.removeAttribute("aria-current");
     }
-  } else {
-    views.home.style.display = 'block';
-    setActiveNav(null);
+  });
+}
+
+function closeLesson() {
+  lessonRequest += 1;
+  markOpenLesson(null);
+  moduleList.open = true;
+  docContent.innerHTML = "<p>Choose a lesson from the study modules to start reading.</p>";
+}
+
+async function openLesson(lesson, section) {
+  if (openLessonId === lesson.id) {
+    showSection(section);
+    return;
   }
-  
-  if (hash === '#practice' || hash === '') {
-    render();
+
+  // Ignore the answer when another lesson was opened in the meantime.
+  lessonRequest += 1;
+  const request = lessonRequest;
+  markOpenLesson(lesson.id);
+  moduleList.open = !smallScreen.matches;
+  docContent.innerHTML = "<p>Loading...</p>";
+
+  try {
+    const response = await fetch(`./${lesson.path}`);
+    if (!response.ok) {
+      throw new Error(`The server answered with ${response.status}`);
+    }
+    const markdown = await response.text();
+    if (request !== lessonRequest) {
+      return;
+    }
+    docContent.innerHTML = window.marked.parse(markdown);
+    prepareLesson(lesson);
+    showSection(section);
+  } catch (error) {
+    if (request !== lessonRequest) {
+      return;
+    }
+    console.error(error);
+    markOpenLesson(null);
+    docContent.innerHTML = `
+      <p role="alert">
+        This lesson could not be loaded. Check your connection and try again, or
+        <a href="${REPOSITORY_URL}/blob/main/${lesson.path}">read it on GitHub</a>.
+      </p>
+    `;
+  }
+}
+
+function prepareLesson(lesson) {
+  const seen = new Map();
+  docContent.querySelectorAll("h1, h2, h3, h4, h5, h6").forEach((heading) => {
+    heading.id = SECTION_PREFIX + headingSlug(heading.textContent, seen);
+    heading.tabIndex = -1;
+  });
+
+  docContent.querySelectorAll("a[href]").forEach((anchor) => {
+    const link = resolveNoteLink(anchor.getAttribute("href"), lesson, LESSONS, REPOSITORY_URL);
+    anchor.setAttribute("href", link.href);
+    if (link.external) {
+      anchor.target = "_blank";
+      anchor.rel = "noopener noreferrer";
+    }
+  });
+
+  // Wide tables scroll on their own, so the page does not.
+  docContent.querySelectorAll("table").forEach((table) => {
+    const wrapper = document.createElement("div");
+    wrapper.className = "table-scroll";
+    wrapper.tabIndex = 0;
+    wrapper.setAttribute("role", "region");
+    wrapper.setAttribute("aria-label", "Table");
+    table.replaceWith(wrapper);
+    wrapper.append(table);
+  });
+}
+
+function showSection(section) {
+  const heading = section ? document.getElementById(SECTION_PREFIX + section) : null;
+  if (heading) {
+    heading.focus({ preventScroll: true });
+    heading.scrollIntoView({ block: "start", behavior: "instant" });
+  } else {
+    docContent.focus({ preventScroll: true });
+    window.scrollTo({ top: 0, behavior: "instant" });
   }
 }
 
@@ -115,15 +213,13 @@ function handleThemeToggle() {
 
 function initialize() {
   initializeTheme();
+  hydrateState();
   initializeRouter();
   themeToggle?.addEventListener("click", handleThemeToggle);
-  hydrateState();
-  syncHeroStats();
   root.addEventListener("click", handleClick);
   window.addEventListener("beforeunload", persistState);
   window.addEventListener("storage", handleStorageSync);
   window.setInterval(refreshRuntime, 1000);
-  render();
 }
 
 function createBlankState() {
@@ -238,9 +334,36 @@ function syncHeroStats() {
   heroTotalPapers.textContent = `${PAPERS.length} papers`;
 }
 
-function commitAndRender() {
+/** Save and draw again. The page is replaced, so put the keyboard focus back. */
+function commitAndRender(focusSelector) {
+  const focused = root.contains(document.activeElement) ? { ...document.activeElement.dataset } : null;
   persistState();
   render();
+
+  if (focusSelector) {
+    focusOn(root.querySelector(focusSelector));
+  } else if (focused?.action) {
+    const same = [...root.querySelectorAll(`[data-action="${focused.action}"]`)].find((element) => {
+      return element.dataset.optionIndex === focused.optionIndex && element.dataset.filter === focused.filter;
+    });
+    (same && !same.disabled ? same : root.querySelector("[data-focus]"))?.focus({ preventScroll: true });
+  }
+}
+
+function focusOn(element) {
+  if (!element) {
+    return;
+  }
+
+  element.focus({ preventScroll: true });
+  const { top, bottom } = element.getBoundingClientRect();
+  if (top < 90 || bottom > window.innerHeight) {
+    element.scrollIntoView({ block: "start", behavior: "instant" });
+  }
+}
+
+function announce(message) {
+  appStatus.textContent = message;
 }
 
 function clampNumber(value, min, max) {
@@ -416,7 +539,7 @@ function startPaper(paperId, forceReset = false) {
   }
 
   state.activePaperId = paper.id;
-  commitAndRender();
+  commitAndRender("[data-focus]");
 }
 
 function resetPaper(paperId) {
@@ -433,7 +556,7 @@ function resetPaper(paperId) {
   state.sessions[paper.id] = createSession(paper);
   state.sessions[paper.id].startedAt = Date.now();
   state.activePaperId = paper.id;
-  commitAndRender();
+  commitAndRender("[data-focus]");
 }
 
 function submitPaper(paperId) {
@@ -460,7 +583,7 @@ function submitPaper(paperId) {
   session.completedElapsedMs = getElapsedMs(session);
   session.reviewFilter = "all";
   state.activePaperId = paper.id;
-  commitAndRender();
+  commitAndRender("[data-focus]");
 }
 
 function setCurrentQuestion(paperId, nextIndex) {
@@ -471,7 +594,7 @@ function setCurrentQuestion(paperId, nextIndex) {
   }
 
   session.currentIndex = clampNumber(nextIndex, 0, paper.questions.length - 1);
-  commitAndRender();
+  commitAndRender("[data-focus]");
 }
 
 function setAnswer(paperId, questionIndex, optionIndex) {
@@ -492,6 +615,7 @@ function toggleFlag(paperId, questionIndex) {
 
   session.flagged[questionIndex] = !session.flagged[questionIndex];
   commitAndRender();
+  announce(session.flagged[questionIndex] ? "Question flagged" : "Flag removed");
 }
 
 function revealAnswer(paperId, questionIndex) {
@@ -501,12 +625,12 @@ function revealAnswer(paperId, questionIndex) {
   }
 
   session.revealed[questionIndex] = true;
-  commitAndRender();
+  commitAndRender("[data-reveal]");
 }
 
 function goHome() {
   state.activePaperId = null;
-  commitAndRender();
+  commitAndRender("[data-focus]");
 }
 
 function setReviewFilter(paperId, filter) {
@@ -517,6 +641,8 @@ function setReviewFilter(paperId, filter) {
 
   session.reviewFilter = filter;
   commitAndRender();
+  const shown = getReviewQuestions(getPaper(paperId), session).length;
+  announce(`${shown} ${shown === 1 ? "question" : "questions"} shown`);
 }
 
 function handleClick(event) {
@@ -606,7 +732,7 @@ function renderDashboard() {
       <article class="dashboard-intro">
         <div>
           <p class="eyebrow">Practice workflow</p>
-          <h2>Study paper by paper or jump back into your last unfinished attempt.</h2>
+          <h2 data-focus tabindex="-1">Study paper by paper or jump back into your last unfinished attempt.</h2>
           <p>
             Every answer is stored in this browser. Submit a paper to unlock
             instant scoring, explanations, and domain-level review against the
@@ -725,6 +851,14 @@ function renderPaperCard(paper) {
   `;
 }
 
+function getQuestionLabel(session, index) {
+  const parts = [`Question ${index + 1}`, isAnswered(session.answers[index]) ? "answered" : "not answered"];
+  if (session.flagged[index]) {
+    parts.push("flagged");
+  }
+  return parts.join(", ");
+}
+
 function renderExam(paper, session) {
   const summary = getPaperSummary(paper, session);
   const question = paper.questions[session.currentIndex];
@@ -759,6 +893,119 @@ function renderExam(paper, session) {
 
   return `
     <section class="workspace">
+      <article class="question-panel">
+        <div class="question-top">
+          <div>
+            <p class="eyebrow">Question ${session.currentIndex + 1} of ${paper.questions.length}</p>
+            <div class="review-meta">
+              <span class="badge" style="border-color: ${DOMAIN_INFO[question.domain].color}; background: ${toSoftColor(DOMAIN_INFO[question.domain].color)};">${escapeHtml(DOMAIN_INFO[question.domain].label)}</span>
+              ${questionIsFlagged ? '<span class="badge flagged">Flagged for review</span>' : ""}
+              ${isAnswered(selectedAnswer) ? '<span class="badge success">Answer saved</span>' : '<span class="badge">Waiting for answer</span>'}
+            </div>
+          </div>
+          <span class="status-pill info">${formatPercent(questionProgress)} through paper</span>
+        </div>
+
+        <h2 class="question-text" data-focus tabindex="-1">${escapeHtml(question.q)}</h2>
+
+        <div class="option-list">
+          ${question.opts
+            .map((option, optionIdx) => {
+              const isSelected = selectedAnswer === optionIdx;
+              return `
+                <button
+                  type="button"
+                  class="option-button ${isSelected ? "is-selected" : ""}"
+                  data-action="select-option"
+                  data-paper-id="${paper.id}"
+                  data-question-index="${session.currentIndex}"
+                  data-option-index="${optionIdx}"
+                  aria-pressed="${isSelected}"
+                  ${answerRevealed ? "disabled" : ""}
+                >
+                  <span class="option-index">${OPTION_LABELS[optionIdx] ?? optionIdx + 1}</span>
+                  <span class="option-copy">${escapeHtml(option)}</span>
+                </button>
+              `;
+            })
+            .join("")}
+        </div>
+
+        <div>
+          <div class="progress-meta">
+            <span>${summary.answered}/${summary.total} answered</span>
+            <span>${summary.total - summary.answered} unanswered</span>
+          </div>
+          <div class="progress-track">
+            <span class="progress-fill" style="width: ${summary.completion}%;"></span>
+          </div>
+        </div>
+
+        ${answerRevealed ? `
+          <article class="review-card question-reveal ${revealCardClass}">
+            <div class="review-top">
+              <div>
+                <p class="eyebrow">Question result</p>
+                <h3 data-reveal tabindex="-1">${revealHeading}</h3>
+              </div>
+              <span class="status-pill ${revealTone}">${revealLabel}</span>
+            </div>
+
+            <div class="answer-grid">
+              <div class="answer-box">
+                <p class="answer-label">Your answer</p>
+                <strong>${escapeHtml(userAnswerLabel)}</strong>
+              </div>
+              <div class="answer-box">
+                <p class="answer-label">Correct answer</p>
+                <strong>${escapeHtml(correctAnswerLabel)}</strong>
+              </div>
+            </div>
+
+            <p class="explanation-text">${escapeHtml(question.exp)}</p>
+          </article>
+        ` : ""}
+
+        <div class="question-actions">
+          <button
+            class="ghost-button"
+            data-action="previous-question"
+            data-paper-id="${paper.id}"
+            data-question-index="${session.currentIndex}"
+            ${session.currentIndex === 0 ? "disabled" : ""}
+          >
+            Previous
+          </button>
+          <button
+            class="secondary-button reveal-button"
+            data-action="reveal-answer"
+            data-paper-id="${paper.id}"
+            data-question-index="${session.currentIndex}"
+            ${answerRevealed ? "disabled" : ""}
+          >
+            ${answerRevealed ? "Answer revealed" : "Reveal answer"}
+          </button>
+          ${session.currentIndex < paper.questions.length - 1 ? `
+            <button
+              class="primary-button"
+              data-action="next-question"
+              data-paper-id="${paper.id}"
+              data-question-index="${session.currentIndex}"
+            >
+              Next question
+            </button>
+          ` : `
+            <button
+              class="secondary-button"
+              data-action="submit-paper"
+              data-paper-id="${paper.id}"
+            >
+              Submit paper
+            </button>
+          `}
+        </div>
+      </article>
+
       <aside class="workspace-sidebar">
         <article class="sidebar-card">
           <div class="card-top">
@@ -829,6 +1076,8 @@ function renderExam(paper, session) {
                     data-action="jump-question"
                     data-paper-id="${paper.id}"
                     data-question-index="${index}"
+                    aria-label="${getQuestionLabel(session, index)}"
+                    ${session.currentIndex === index ? 'aria-current="true"' : ""}
                   >
                     ${index + 1}
                   </button>
@@ -838,119 +1087,6 @@ function renderExam(paper, session) {
           </div>
         </article>
       </aside>
-
-      <article class="question-panel">
-        <div class="question-top">
-          <div>
-            <p class="eyebrow">Question ${session.currentIndex + 1} of ${paper.questions.length}</p>
-            <div class="review-meta">
-              <span class="badge" style="border-color: ${DOMAIN_INFO[question.domain].color}; background: ${toSoftColor(DOMAIN_INFO[question.domain].color)};">${escapeHtml(DOMAIN_INFO[question.domain].label)}</span>
-              ${questionIsFlagged ? '<span class="badge flagged">Flagged for review</span>' : ""}
-              ${isAnswered(selectedAnswer) ? '<span class="badge success">Answer saved</span>' : '<span class="badge">Waiting for answer</span>'}
-            </div>
-          </div>
-          <span class="status-pill info">${formatPercent(questionProgress)} through paper</span>
-        </div>
-
-        <h2 class="question-text">${escapeHtml(question.q)}</h2>
-
-        <div class="option-list">
-          ${question.opts
-            .map((option, optionIdx) => {
-              const isSelected = selectedAnswer === optionIdx;
-              return `
-                <button
-                  type="button"
-                  class="option-button ${isSelected ? "is-selected" : ""}"
-                  data-action="select-option"
-                  data-paper-id="${paper.id}"
-                  data-question-index="${session.currentIndex}"
-                  data-option-index="${optionIdx}"
-                  aria-pressed="${isSelected}"
-                  ${answerRevealed ? "disabled" : ""}
-                >
-                  <span class="option-index">${OPTION_LABELS[optionIdx] ?? optionIdx + 1}</span>
-                  <span class="option-copy">${escapeHtml(option)}</span>
-                </button>
-              `;
-            })
-            .join("")}
-        </div>
-
-        <div>
-          <div class="progress-meta">
-            <span>${summary.answered}/${summary.total} answered</span>
-            <span>${summary.total - summary.answered} unanswered</span>
-          </div>
-          <div class="progress-track">
-            <span class="progress-fill" style="width: ${summary.completion}%;"></span>
-          </div>
-        </div>
-
-        ${answerRevealed ? `
-          <article class="review-card question-reveal ${revealCardClass}">
-            <div class="review-top">
-              <div>
-                <p class="eyebrow">Question result</p>
-                <h3>${revealHeading}</h3>
-              </div>
-              <span class="status-pill ${revealTone}">${revealLabel}</span>
-            </div>
-
-            <div class="answer-grid">
-              <div class="answer-box">
-                <p class="answer-label">Your answer</p>
-                <strong>${escapeHtml(userAnswerLabel)}</strong>
-              </div>
-              <div class="answer-box">
-                <p class="answer-label">Correct answer</p>
-                <strong>${escapeHtml(correctAnswerLabel)}</strong>
-              </div>
-            </div>
-
-            <p class="explanation-text">${escapeHtml(question.exp)}</p>
-          </article>
-        ` : ""}
-
-        <div class="question-actions">
-          <button
-            class="ghost-button"
-            data-action="previous-question"
-            data-paper-id="${paper.id}"
-            data-question-index="${session.currentIndex}"
-            ${session.currentIndex === 0 ? "disabled" : ""}
-          >
-            Previous
-          </button>
-          <button
-            class="secondary-button reveal-button"
-            data-action="reveal-answer"
-            data-paper-id="${paper.id}"
-            data-question-index="${session.currentIndex}"
-            ${answerRevealed ? "disabled" : ""}
-          >
-            ${answerRevealed ? "Answer revealed" : "Reveal answer"}
-          </button>
-          ${session.currentIndex < paper.questions.length - 1 ? `
-            <button
-              class="primary-button"
-              data-action="next-question"
-              data-paper-id="${paper.id}"
-              data-question-index="${session.currentIndex}"
-            >
-              Next question
-            </button>
-          ` : `
-            <button
-              class="secondary-button"
-              data-action="submit-paper"
-              data-paper-id="${paper.id}"
-            >
-              Submit paper
-            </button>
-          `}
-        </div>
-      </article>
     </section>
   `;
 }
@@ -1005,7 +1141,7 @@ function renderResults(paper, session) {
       <div class="result-overview">
         <article class="result-card">
           <p class="eyebrow">${escapeHtml(paper.title)} complete</p>
-          <h2>Score snapshot</h2>
+          <h2 data-focus tabindex="-1">Score snapshot</h2>
           <div class="score-value">${summary.correct}/${summary.total}</div>
           <div class="review-meta">
             <span class="status-pill ${scoreTone}">${formatPercent(summary.score)} overall</span>
@@ -1066,6 +1202,7 @@ function renderResults(paper, session) {
                     data-action="set-filter"
                     data-paper-id="${paper.id}"
                     data-filter="${filter}"
+                    aria-pressed="${isActive}"
                   >
                     ${escapeHtml(label)}
                   </button>
