@@ -1,7 +1,8 @@
 import { MODULES } from "./data/modules.js";
 import { PAPERS, TOTAL_QUESTIONS, DOMAIN_INFO } from "./data/papers.js";
 
-const STORAGE_KEY = "az900-practice-state-v1";
+// Saved answers are option positions. Use a new version when the options move.
+const STORAGE_KEY = "az900-practice-state-v2";
 const OPTION_LABELS = ["A", "B", "C", "D", "E", "F"];
 const REVIEW_FILTERS = ["all", "incorrect", "flagged"];
 
