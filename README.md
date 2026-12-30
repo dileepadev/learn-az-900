@@ -34,7 +34,7 @@ Table of Contents:
 
 ## Interactive Web App
 
-You can find the deployed interactive AZ-900 study hub at: <https://dileepadev.github.io/learn-az900/>
+You can find the deployed interactive AZ-900 study hub at: <https://dileepadev.github.io/learn-az-900/>
 
 ## Practice Test Web App
 
