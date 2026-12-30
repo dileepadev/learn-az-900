@@ -27,5 +27,12 @@ export const MODULES = [
       { id: "3-managing-deploying-azure-resources", title: "Managing & Deploying Resources", path: "docs/03-azure-management-governance/3-managing-deploying-azure-resources.md" },
       { id: "4-monitoring-tools", title: "Monitoring Tools", path: "docs/03-azure-management-governance/4-monitoring-tools.md" }
     ]
+  },
+  {
+    id: "04-beyond-the-exam",
+    title: "Beyond the Exam",
+    lessons: [
+      { id: "1-microsoft-foundry", title: "Microsoft Foundry", path: "docs/04-beyond-the-exam/1-microsoft-foundry.md" }
+    ]
   }
 ];
