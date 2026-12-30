@@ -1,10 +1,13 @@
 # Azure Compute and Networking Services
 
+Last checked: 30 December 2026
+
 Table of Contents
 
 - [Azure Compute and Networking Services](#azure-compute-and-networking-services)
   - [Azure Compute Services](#azure-compute-services)
     - [Azure Virtual Machines](#azure-virtual-machines)
+      - [Resources Required for a VM](#resources-required-for-a-vm)
       - [VM Scale Sets](#vm-scale-sets)
       - [VM Availability Sets](#vm-availability-sets)
     - [Azure Virtual Desktop](#azure-virtual-desktop)
@@ -14,11 +17,16 @@ Table of Contents
       - [Azure Kubernetes Service](#azure-kubernetes-service)
     - [Azure Functions](#azure-functions)
     - [Azure App Service](#azure-app-service)
+    - [Choosing a Hosting Option](#choosing-a-hosting-option)
   - [Azure Networking Services](#azure-networking-services)
     - [Azure Virtual Network (VNet)](#azure-virtual-network-vnet)
+      - [Subnets](#subnets)
+      - [VNet Peering](#vnet-peering)
+      - [Public and Private Endpoints](#public-and-private-endpoints)
     - [Azure Virtual Private Network (VPN) Gateway](#azure-virtual-private-network-vpn-gateway)
     - [Azure ExpressRoute](#azure-expressroute)
     - [Azure Domain Name System (DNS)](#azure-domain-name-system-dns)
+  - [Read More](#read-more)
 
 ## Azure Compute Services
 
@@ -34,11 +42,28 @@ Table of Contents
 - Azure VMs can be scaled up or down based on demand, allowing you to optimize costs and performance.
 - Azure VMs can be managed using the Azure portal, Azure CLI, PowerShell, or Azure Resource Manager templates.
 
+#### Resources Required for a VM
+
+A VM never stands alone. When you create one, you choose or create:
+
+| Resource | What it does |
+| --- | --- |
+| **Resource group and region** | Where the VM is managed and where it runs |
+| **Image** | The operating system to start from |
+| **Size** | The number of virtual CPUs and the amount of memory |
+| **Disks** | An operating system disk, and data disks if you need them |
+| **Virtual network and subnet** | The private network the VM joins |
+| **Network interface** | Connects the VM to the subnet and holds its private IP address |
+| **Public IP address** | Optional. Only needed to reach the VM directly from the internet |
+| **Network security group** | Rules for which traffic is allowed |
+
+A VM that is stopped **and deallocated** costs nothing for compute, but its disks are still billed. If you only shut it down from inside the operating system, it stays allocated and you keep paying for compute.
+
 #### VM Scale Sets
 
-- Azure Virtual Machine Scale Sets (VMSS) are a type of compute service that allows you to load balance and automatically scale a group of identical VMs.
-- VMSS allows you to create and manage a group of VMs that are configured identically and can be automatically scaled based on demand.
-- VMSS can automatically scale the number of VMs based on demand, allowing you to optimize costs and performance.
+- Azure Virtual Machine Scale Sets (VMSS) let you create and manage a group of load-balanced VMs.
+- The number of VMs can grow or shrink automatically, based on demand or a schedule. This keeps the app fast at busy times and cheaper at quiet times.
+- The VMs are usually identical. In flexible orchestration mode, a scale set can also mix VM sizes.
 - VMSS can be used for applications that require high availability and scalability, such as web applications, microservices, and big data processing.
 
 #### VM Availability Sets
@@ -46,13 +71,14 @@ Table of Contents
 - Azure VM Availability Sets are a feature that allows you to group VMs together to ensure high availability and fault tolerance.
 - Availability Sets ensure that VMs are distributed across multiple fault domains and update domains, reducing the risk of downtime due to hardware failures or maintenance.
 - VMs in an Availability Set are automatically distributed across multiple fault domains and update domains, ensuring that if one domain experiences a failure, the other VMs in the set will continue to operate.
-- Availability Sets are recommended for applications that require high availability, such as web applications, databases, and critical workloads.
+- A fault domain is a group of machines that share power and a network switch. An update domain is a group that can be restarted together.
+- Availability Sets work inside one datacenter. If the region has availability zones, use those instead: they also protect against the loss of a whole datacenter.
 
 ### Azure Virtual Desktop
 
 - Azure Virtual Desktop (AVD) is a desktop and application virtualization service that allows you to provide remote access to desktops and applications from anywhere.
 - AVD allows you to create and manage virtual desktops and applications in the cloud, providing a secure and scalable solution for remote work and application delivery.
-- AVD support Windows virtual desktops and applications, allowing you to provide a consistent experience for users regardless of their device or location.
+- AVD supports Windows virtual desktops and applications, allowing you to provide a consistent experience for users regardless of their device or location.
 
 ### Azure Containers
 
@@ -101,6 +127,16 @@ Table of Contents
 - Azure App Service supports multiple programming languages, including .NET, Java, Node.js, Python, and PHP.
 - It provides built-in features such as auto-scaling, load balancing, and integrated security, making it easy to create and manage web applications without worrying about the underlying infrastructure.
 
+### Choosing a Hosting Option
+
+| You want to | Use |
+| --- | --- |
+| Host a website or an API with little maintenance | Azure App Service |
+| Run a container without a cluster | Azure Container Instances, or Container Apps if it must scale |
+| Run many containers with full Kubernetes control | Azure Kubernetes Service |
+| Run small pieces of code when something happens | Azure Functions |
+| Control the operating system, or move a server as it is | Azure Virtual Machines |
+
 ## Azure Networking Services
 
 - Azure networking services provide the infrastructure and tools to connect and secure your applications and resources in the cloud.
@@ -109,10 +145,25 @@ Table of Contents
 ### Azure Virtual Network (VNet)
 
 - VNet enables Azure resources to securely communicate with each other, the internet, and on-premises networks.
-- Public endpoints allow resources to be accessed over the internet from anywhere.
-- Private endpoints allow resources to be accessed securely within the Azure network, without exposing them to the internet.
-- VNets can be segmented into subnets, which can be used to organize and secure resources within the VNet.
-- VNet peering allows you to connect VNets together, enabling resources in different VNets to communicate with each other as if they were on the same network.
+- A VNet belongs to one region and one subscription, and has its own private range of IP addresses.
+- Two VNets cannot talk to each other until you connect them.
+
+#### Subnets
+
+- A subnet is a part of the VNet's address range. You use subnets to separate parts of a system, such as the web servers and the database.
+- A **network security group (NSG)** holds rules that allow or deny traffic. You attach it to a subnet or to a network interface, not to the whole VNet.
+
+#### VNet Peering
+
+- VNet peering connects two VNets, so their resources can communicate as if they were on the same network. The traffic stays on Microsoft's network.
+- It works in the same region and between regions (global peering).
+- Peering is not transitive: if A is peered with B, and B with C, then A still cannot reach C.
+- Data that crosses a peering is charged, even inside one region.
+
+#### Public and Private Endpoints
+
+- A **public endpoint** has a public IP address, so it can be reached from the internet. You can still limit who gets in, for example with a firewall rule.
+- A **private endpoint** gives an Azure service, such as a storage account, a private IP address from your own VNet. Traffic stays on Microsoft's network, and you can then turn off public access.
 
 ### Azure Virtual Private Network (VPN) Gateway
 
@@ -133,3 +184,12 @@ Table of Contents
 - Azure DNS allows you to manage your DNS records using the same credentials, APIs, tools, and billing as your other Azure services.
 - Azure DNS provides high availability and performance for your DNS queries, ensuring that your applications and services are always accessible to users.
 - Azure DNS supports both public and private DNS zones, allowing you to manage DNS for both internet-facing and internal resources.
+
+## Read More
+
+- [Virtual machines in Azure](https://learn.microsoft.com/azure/virtual-machines/overview)
+- [States and billing of Azure Virtual Machines](https://learn.microsoft.com/azure/virtual-machines/states-billing)
+- [Virtual Machine Scale Sets](https://learn.microsoft.com/azure/virtual-machine-scale-sets/overview)
+- [What is Azure Virtual Network?](https://learn.microsoft.com/azure/virtual-network/virtual-networks-overview)
+- [Virtual network peering](https://learn.microsoft.com/azure/virtual-network/virtual-network-peering-overview)
+- [What is a private endpoint?](https://learn.microsoft.com/azure/private-link/private-endpoint-overview)
